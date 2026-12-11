@@ -1,6 +1,6 @@
 ---
 name: sdd-implement
-description: Implementa UNA sola tarea de tasks.md aplicando TDD, la somete a revisión y la commitea solo con aprobación del reviewer y OK del desarrollador. Usar para avanzar tareas de una spec o feature aprobada.
+description: Implementa UNA sola tarea de tasks.md aplicando TDD, la somete a revisión y la marca hecha con aprobación del reviewer y OK del desarrollador, sin commitear (el commit es único al cerrar el módulo). Usar para avanzar tareas de una spec o feature aprobada.
 ---
 
 # Implementar una tarea
@@ -22,23 +22,22 @@ Fase 5 del flujo (ver skill `sdd`). **Una tarea por vez.** Cargar la skill `code
 8. Correr **todos** los tests, linter y typecheck del proyecto.
 
 ## Revisión
-9. Marcar `[r]` y completar el campo **Entrega** de la tarea: archivos, resultado de checks y
-   mensaje de commit propuesto (con `Refs: NNN/T-xx`).
-   - Si quien implementó **no es el agente principal** (ej. un modelo gratuito en otra
-     herramienta): su trabajo termina acá. No pide OK ni commitea.
+9. Marcar `[r]` y completar el campo **Entrega** de la tarea: archivos y resultado de checks.
+   - Si quien implementó **no es el agente principal** (un subagente): su trabajo termina
+     acá. No pide OK.
+   - Solo implementa una IA autorizada por la ley de IAs de la constitución (Claude). Un
+     cambio de código hecho por otra IA se descarta.
 10. Pedir revisión: si existe el rol/subagente `reviewer`, delegarle; si no, una pasada separada
     siguiendo `code-standards/references/review.md`.
-    **Revisión cruzada:** lo que implementó un modelo `cheap`/gratuito lo revisa Claude.
 11. Si el veredicto es CAMBIOS REQUERIDOS: corregir y volver al paso 8.
 
-## Commit (agente principal, con las dos aprobaciones)
-12. Presentar al desarrollador: resumen, archivos, checks, veredicto del reviewer y el mensaje
-    de commit del campo Entrega.
-13. **Esperar su OK explícito.** Recién entonces: marcar `[x]` y commitear los archivos de la
-    tarea **más** su `tasks.md`/`feature.md`, agregándolos por nombre.
+## Cierre de la tarea (agente principal, con las dos aprobaciones)
+12. Presentar al desarrollador: resumen, archivos, checks y veredicto del reviewer.
+13. **Esperar su OK explícito.** Recién entonces: marcar `[x]`. **No se commitea**: el
+    commit es uno solo al cerrar el módulo (`sdd-validate`) o la feature.
 14. Actualizar `MEMORY.md` si hubo una decisión o aprendizaje.
 
 ## Prohibido
 Avanzar a otra tarea en la misma pasada, tocar archivos fuera de la tarea, modificar tests
-para que pasen, commitear sin las dos aprobaciones. Si la tarea resulta mal definida o más
+para que pasen, commitear la tarea. Si la tarea resulta mal definida o más
 grande de lo previsto: marcar `[!]`, explicar y proponer el ajuste.

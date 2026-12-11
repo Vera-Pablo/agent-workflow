@@ -12,7 +12,7 @@ Fase 4 del flujo (ver skill `sdd`). Requiere plan con `Estado: aprobado`.
 - Un único objetivo, cubre requisitos concretos (`R-xx`, `CA-xx`).
 - Indica el test que se escribe primero y un "hecho cuando" verificable.
 - Lista los archivos que toca. Si toca más de ~5, dividirla.
-- Termina en un único commit (mensaje propuesto incluido).
+- No se commitea sola: el commit es único al cerrar el módulo.
 - Orden: dominio y tests → datos → integración → UI. Primero lo que no depende de nada.
 
 ## Complejidad y quién implementa
@@ -25,9 +25,9 @@ Cada tarea declara su complejidad y su tipo (`código | administrativa`).
 | **compleja** | Más de 3 módulos, o cualquier cantidad con lógica estricta o seguridad (reglas de negocio centrales, datos/migraciones/RLS, concurrencia, auth) | Opus |
 
 - Si una tarea cae en dos niveles, se toma el más alto.
-- **Administrativas** (terminal, git, escribir `.md`/specs): no las hace Claude; van a la
-  primera IA gratuita con cuota diaria: OpenCode (deepseek) → Copilot → Gemini; si las tres
-  agotaron cuota, Haiku.
+- **Administrativas** (terminal, git, escribir `.md`/specs): no las hace Claude; van a
+  Copilot. Si no responde o agotó cuota, se le muestra al desarrollador la lista de IAs
+  gratuitas que no son Claude y él elige. Nunca código, tests, infraestructura ni seguridad.
 - Dos rechazos del reviewer en una tarea `simple` o `media`: escalar un nivel de modelo.
 
 ## Pasos

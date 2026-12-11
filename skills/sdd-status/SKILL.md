@@ -11,8 +11,9 @@ Solo lectura: no modifica nada.
 1. Leer `MEMORY.md`.
 2. Recorrer `specs/*/` y leer la línea `Estado:` de cada `spec.md`, `plan.md`, `tasks.md` y
    `feature.md`; contar tareas por estado.
-3. Ver `git status` y los últimos commits para detectar trabajo sin commitear o desfasajes
-   (ej. tarea `[x]` sin commit, cambios sin tarea asociada).
+3. Ver `git status` y los últimos commits para detectar desfasajes. Tareas `[x]` sin commit
+   son normales hasta cerrar el módulo; sí señalar cambios sin tarea asociada o una spec
+   `validada` sin su commit único.
 4. Responder con este formato:
 
 ```

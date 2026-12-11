@@ -60,7 +60,7 @@ Escribir `specs/<NNN>-<módulo>/informe-autonomo.md` con:
 - Veredictos del reviewer.
 - Preguntas abiertas y motivo de parada, si la hubo.
 - Archivos modificados.
-- Mensaje de commit propuesto por tarea (Conventional Commits).
+- Mensaje de commit único propuesto para el módulo (ej. `feat: modulo auth`).
 
 Después **esperar al desarrollador**: él decide corregir, o hacer commit/push. Nada se
 commitea sin su OK.

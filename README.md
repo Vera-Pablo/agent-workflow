@@ -14,8 +14,12 @@ El agente nunca decide solo qué construir ni da algo por terminado sin el desar
   (spec → clarify → plan → tasks → implement → validate).
 - **Modelo por complejidad:** simple (1 módulo) → Haiku; media (2-3 módulos) → Sonnet;
   compleja (>3 módulos o seguridad/lógica estricta) → Opus.
-- **Tareas administrativas** (terminal, git, `.md`): OpenCode (deepseek) → Copilot → Gemini;
-  si se agotó la cuota, Haiku.
+- **Tareas administrativas** (terminal, git, `.md`): Copilot; si no responde, el
+  desarrollador elige una IA gratuita que no sea Claude.
+- **Ley de IAs autorizadas:** solo Claude escribe código, tests, infraestructura y
+  seguridad; cualquier IA no declarada es solo lectura.
+- **Un commit por módulo:** specs, planes y tareas no se commitean por separado; al validar
+  el módulo se hace un único commit corto (ej. `feat: modulo auth`).
 - **Activación por proyecto (opt-in):** cada repo decide si usa el workflow.
 - **Skills de la comunidad:** se suman a las skills propias del workflow.
 - **Modo autónomo** (`sdd-autonomo`): módulos simples sin el desarrollador, en una rama
@@ -66,15 +70,18 @@ Ejemplo del flujo SDD: *"Quiero poder registrar ventas a crédito."*
                                                              🛑 Vos aprobás las tareas.
 
 6. IMPLEMENTAR   Una por vez: test que falla → código mínimo → refactor → checks →
-                 revisión del diff (APROBADO / CAMBIOS REQUERIDOS) → resumen y commit.
-                                                             🛑 Vos das OK → commit.
+                 revisión del diff (APROBADO / CAMBIOS REQUERIDOS) → resumen.
+                                                             🛑 Vos das OK → tarea hecha.
 
 7. VALIDAR       Cada requisito contra su test y su verificación funcional.
                                                              🛑 Vos validás la spec.
+
+8. COMMIT        Uno solo con todo el módulo: feat: ventas a credito
+                                                             🛑 Vos das OK → commit.
 ```
 
-Regla central: **commits solo con veredicto APROBADO del reviewer y OK explícito del
-desarrollador**. Si cambia un requisito, primero se actualiza la spec; `sdd-status` retoma
+Regla central: **un solo commit por módulo terminado, con veredicto APROBADO del reviewer y
+OK explícito del desarrollador**. Si cambia un requisito, primero se actualiza la spec; `sdd-status` retoma
 el trabajo leyendo los archivos.
 
 ## Estructura y partes del directorio

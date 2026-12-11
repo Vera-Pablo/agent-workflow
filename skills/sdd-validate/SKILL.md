@@ -28,3 +28,7 @@ Pendientes: ...
 5. Si algo falla: crear tareas nuevas en `tasks.md` y volver a `sdd-implement`.
 6. Si todo pasa: pedir el **OK del desarrollador**. Con el OK: spec en `Estado: validada`
    y `MEMORY.md` actualizado.
+7. **Commit único del módulo:** proponer el mensaje (`code-standards/references/git.md`,
+   ej. `feat: modulo auth`) y la lista de archivos del módulo (código, tests y
+   `specs/NNN-slug/`). Con el OK del desarrollador, el commit lo ejecuta Copilot
+   (`@copilot git add <archivos> && git commit -m "<mensaje>"`).
